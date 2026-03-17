@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: /users/{userId}
+    // Fields:
+    //   - uid: string (required)
+    //   - diet: string (optional)
+    //   - allergies: list (optional)
+    //   - customPreferences: string (optional)
+    //
+    // Collection: /users/{userId}/favorites/{recipeId}
+    // Fields:
+    //   - uid: string (required)
+    //   - recipeId: string (required)
+    //   - title: string (required)
+    //   - ingredients: list (optional)
+    //   - instructions: string (optional)
+    //   - time: string (optional)
+    //   - difficulty: string (optional)
+    //   - savedAt: string (required, date-time)
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid']) &&
+             data.uid == request.auth.uid &&
+             (!('diet' in data) || data.diet is string) &&
+             (!('allergies' in data) || data.allergies is list) &&
+             (!('customPreferences' in data) || data.customPreferences is string);
+    }
+
+    function isValidFavorite(data) {
+      return data.keys().hasAll(['uid', 'recipeId', 'title', 'savedAt']) &&
+             data.uid == request.auth.uid &&
+             data.recipeId is string &&
+             data.title is string &&
+             data.title.size() < 200 &&
+             data.savedAt is string;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidUserProfile(request.resource.data);
+
+      match /favorites/{recipeId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidFavorite(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

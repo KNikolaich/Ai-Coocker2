@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --accent: #10b981;
+  --card-bg: #f9fafb;
+  --border: #e5e7eb;
+}
+
+[data-theme='dark'] {
+  --bg: #111827;
+  --text: #f9fafb;
+  --accent: #34d399;
+  --card-bg: #1f2937;
+  --border: #374151;
+}
+
+[data-theme='warm'] {
+  --bg: #fff7ed;
+  --text: #431407;
+  --accent: #f97316;
+  --card-bg: #ffedd5;
+  --border: #fed7aa;
+}
+
+[data-theme='cold'] {
+  --bg: #f0f9ff;
+  --text: #082f49;
+  --accent: #0ea5e9;
+  --card-bg: #e0f2fe;
+  --border: #bae6fd;
+}
+
+[data-theme='vanilla'] {
+  --bg: #fefce8;
+  --text: #422006;
+  --accent: #eab308;
+  --card-bg: #fef9c3;
+  --border: #fef08a;
+}
+
+[data-theme='chocolate'] {
+  --bg: #2d1b0d;
+  --text: #fdf8f6;
+  --accent: #a16207;
+  --card-bg: #3e2713;
+  --border: #5c3d2e;
+}
+
+[data-theme='desert'] {
+  --bg: #faf7f2;
+  --text: #452c1e;
+  --accent: #d97706;
+  --card-bg: #f3ece1;
+  --border: #e6d5bc;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: white;
+}
+
+.markdown-body {
+  line-height: 1.6;
+}

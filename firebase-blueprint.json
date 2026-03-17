@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences, allergies, and dietary restrictions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User's unique ID" },
+        "diet": { "type": "string", "enum": ["none", "vegan", "vegetarian", "gluten-free"], "description": "Dietary preference" },
+        "allergies": { "type": "array", "items": { "type": "string" }, "description": "List of allergies" },
+        "customPreferences": { "type": "string", "description": "Additional user-defined preferences" }
+      },
+      "required": ["uid"]
+    },
+    "FavoriteRecipe": {
+      "title": "Favorite Recipe",
+      "description": "A recipe saved by the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner's unique ID" },
+        "recipeId": { "type": "string", "description": "Unique ID for the recipe" },
+        "title": { "type": "string", "description": "Recipe title" },
+        "ingredients": { "type": "array", "items": { "type": "string" }, "description": "Ingredients list" },
+        "instructions": { "type": "string", "description": "Cooking steps" },
+        "time": { "type": "string", "description": "Cooking time" },
+        "difficulty": { "type": "string", "description": "Difficulty level" },
+        "savedAt": { "type": "string", "format": "date-time", "description": "When it was saved" }
+      },
+      "required": ["uid", "recipeId", "title"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/users/{userId}/favorites/{recipeId}": {
+      "schema": "FavoriteRecipe",
+      "description": "User's favorite recipes"
+    }
+  }
+}
